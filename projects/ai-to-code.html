@@ -1236,6 +1236,16 @@
       z-index: 1;
       border-radius: 4px;
     }
+  
+    .objectives-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 768px) {
+      .objectives-grid.two-col {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
   <link rel="icon" href="../favicon.png" type="image/png">
 </head>
@@ -1523,6 +1533,49 @@
 
       <div class="cs-divider"></div>
 
+      <!-- IN PRACTICE: DESIGN SYSTEM ROLLOUT -->
+      <div class="cs-section fade-up" id="in-practice">
+        <span class="cs-section-label">In practice</span>
+        <h2 class="cs-section-title">Putting it to work: rolling out a design system</h2>
+        <p class="cs-body">After the experiments, I started using these approaches on real client work: rolling out a
+          design system for a client's app. Instead of picking one approach, I now match each step to the right one,
+          and keep developers in the loop as reviewers.</p>
+
+        <div class="objectives-grid two-col">
+          <div class="objective-card">
+            <span class="objective-label">01 · Build the system</span>
+            <p class="objective-title">Design system set up in Claude artifacts</p>
+            <p class="objective-desc">I'm putting the client's design system together in Claude artifacts, as one
+              reference for styles and components across the app.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-label">02 · Audit the code</span>
+            <p class="objective-title">AI review, human-written tickets</p>
+            <p class="objective-desc">I use Claude to review the code for hardcoded values and components that could
+              be merged or simplified. I check the findings and write them up as GitHub tickets with clear requirements
+              for developers.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-label">03 · Fix the small things</span>
+            <p class="objective-title">Low-risk changes go straight to code</p>
+            <p class="objective-desc">For lower-risk frontend changes, I code the fix with Claude and push it to GitHub
+              for developer review — Approach 3, with the scope kept small on purpose.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-label">04 · Keep Figma in sync</span>
+            <p class="objective-title">Screens generated, not redrawn</p>
+            <p class="objective-desc">I use Claude to generate and update Figma screens instead of drawing each one by
+              hand, so the design file keeps up with the code.</p>
+          </div>
+        </div>
+
+        <p class="cs-body" style="margin-top: 24px;">The split matters. Risky or wide-reaching changes go to
+          developers as tickets; small, well-scoped ones I can ship for review myself. That keeps the speed of working
+          in code without the cleanup problems I ran into during the experiments.</p>
+      </div>
+
+      <div class="cs-divider"></div>
+
       <!-- REFLECTION -->
       <div class="cs-section fade-up" id="reflection">
         <span class="cs-section-label">Takeaways</span>
@@ -1590,6 +1643,7 @@
       <a href="#objectives" class="toc-link">The problem</a>
       <a href="#approaches" class="toc-link">Three approaches</a>
       <a href="#spotlight" class="toc-link">Claude Design</a>
+      <a href="#in-practice" class="toc-link">In practice</a>
       <a href="#reflection" class="toc-link">Takeaways</a>
     </aside>
 
